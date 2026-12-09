@@ -1,0 +1,16 @@
+{
+  "version": "0.4.0",
+  "verifiedOn": "2026-12-09",
+  "platform": "Windows x64",
+  "file": "ReTech.IA-0.4.0-portable.exe",
+  "bytes": 113602789,
+  "sha256": "FA9845E4CCCA8B8981BBC42D9BC3EF0D830DD7A9BB252C2D0999F2A358E3626B",
+  "unitTests": 91,
+  "e2eTests": 13,
+  "nativeSmoke": "passed",
+  "workspaceSmoke": "passed",
+  "unpackedSmoke": "passed",
+  "portableSmoke": "passed",
+  "portablePdfWorker": "passed",
+  "routerOS": "CHR 7.25.2, single and redundant imports passed on empty network configuration"
+}

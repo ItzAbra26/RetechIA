@@ -1,0 +1,12 @@
+{
+  "isPackaged": true,
+  "version": "1.0.0",
+  "errors": [],
+  "rdpHelperPresent": true,
+  "bridges": {
+    "network": "function",
+    "desktop": "function",
+    "backups": "function"
+  },
+  "noNetworkActions": true
+}

@@ -1,0 +1,9 @@
+{
+  "packaged": {
+    "version": "1.0.0",
+    "isPackaged": true
+  },
+  "dxfUnsupportedVisible": true,
+  "errors": [],
+  "noNetworkActions": true
+}

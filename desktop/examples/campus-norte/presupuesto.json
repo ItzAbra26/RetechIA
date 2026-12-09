@@ -1,0 +1,171 @@
+{
+  "lines": [
+    {
+      "id": "gateway",
+      "name": "Gateway / firewall",
+      "category": "Electrónica",
+      "quantity": 1,
+      "unit": "ud",
+      "basis": "Equipos del inventario; validar caudal y funciones contra el modelo elegido.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "core-switch",
+      "name": "Switch de distribución / core",
+      "category": "Electrónica",
+      "quantity": 1,
+      "unit": "ud",
+      "basis": "Core principal y respaldo, si está solicitado.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "access-switch",
+      "name": "Switch gestionable de acceso",
+      "category": "Electrónica",
+      "quantity": 4,
+      "unit": "ud",
+      "basis": "Switches calculados por planta y reserva de crecimiento; revisar perfil de puertos y PoE.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "server",
+      "name": "Servidor",
+      "category": "Equipos",
+      "quantity": 2,
+      "unit": "ud",
+      "basis": "Servidores solicitados; especificación de CPU, almacenamiento, licencias y copias pendiente del cliente.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "workstation",
+      "name": "Ordenador / puesto de trabajo",
+      "category": "Equipos",
+      "quantity": 58,
+      "unit": "ud",
+      "basis": "Puestos instalados del inventario; no incluye equipos futuros de la reserva.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "ap",
+      "name": "Punto de acceso Wi-Fi",
+      "category": "Electrónica",
+      "quantity": 2,
+      "unit": "ud",
+      "basis": "AP solicitados, no una certificación de cobertura RF.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "rack",
+      "name": "Rack de comunicaciones",
+      "category": "Infraestructura",
+      "quantity": 2,
+      "unit": "ud",
+      "basis": "Racks del inventario; unidades y potencia según perfil técnico.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "patch-panel",
+      "name": "Patch panel de cobre de 24 puertos",
+      "category": "Cableado",
+      "quantity": 4,
+      "unit": "ud",
+      "basis": "Redondeo por planta de tomas de acceso con crecimiento; comprobar ocupación del rack.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "cat6",
+      "name": "Cable Cat 6",
+      "category": "Cableado",
+      "quantity": 1997,
+      "unit": "m",
+      "basis": "Suma de trazados con 3 m de reserva por enlace y 15 % de margen; medir en obra.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "fiber",
+      "name": "Cable de fibra óptica",
+      "category": "Cableado",
+      "quantity": 52,
+      "unit": "m",
+      "basis": "Rutas de distribución; elegir tipo de fibra y cubierta conforme a distancia y emplazamiento.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "copper-patch",
+      "name": "Latiguillo de cobre",
+      "category": "Cableado",
+      "quantity": 126,
+      "unit": "ud",
+      "basis": "Dos extremos por enlace de cobre; longitud y categoría según montaje real.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "sfp",
+      "name": "Transceptor óptico compatible",
+      "category": "Electrónica",
+      "quantity": 8,
+      "unit": "ud",
+      "basis": "Dos por enlace óptico; revisar velocidad, alcance, fibra y compatibilidad de ambos equipos.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "optical-panel",
+      "name": "Terminación / panel óptico de rack",
+      "category": "Infraestructura",
+      "quantity": 2,
+      "unit": "ud",
+      "basis": "Previsión por rack; completar conectores, bandejas, fusiones y capacidad al elegir el sistema óptico.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "organizer",
+      "name": "Organizador de cableado",
+      "category": "Infraestructura",
+      "quantity": 2,
+      "unit": "ud",
+      "basis": "Previsión mínima por rack; adaptar al montaje y ocupación.",
+      "unitPrice": null,
+      "subtotal": null
+    },
+    {
+      "id": "ups",
+      "name": "SAI para rack",
+      "category": "Energía",
+      "quantity": 2,
+      "unit": "ud",
+      "basis": "Cantidad preliminar por rack; potencia/autonomía sin dimensionar hasta conocer consumos y política del cliente.",
+      "unitPrice": null,
+      "subtotal": null
+    }
+  ],
+  "materials": 0,
+  "labor": 0,
+  "contingency": 0,
+  "subtotal": 0,
+  "tax": 0,
+  "total": 0,
+  "missingPrices": 15,
+  "complete": false,
+  "settings": {
+    "currency": "EUR",
+    "unitPrices": {},
+    "laborHours": 0,
+    "laborRate": 0,
+    "taxPercent": 0,
+    "contingencyPercent": 10,
+    "notes": ""
+  }
+}

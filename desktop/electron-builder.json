@@ -1,0 +1,30 @@
+{
+  "appId": "com.retechia.studio",
+  "productName": "ReTech.IA",
+  "npmRebuild": false,
+  "directories": { "output": "release" },
+  "files": [
+    "dist/**/*",
+    "electron/*.cjs",
+    "electron/*.ps1",
+    "package.json",
+    "THIRD_PARTY_NOTICES.md",
+    "!**/*.map",
+    "!node_modules{,/**/*}"
+  ],
+  "extraResources": [
+    {"from":"electron/rdp-host.ps1","to":"rdp-host.ps1"},
+    {
+      "from": "../assets/branding/retech-ia-app-icon-v2.png",
+      "to": "app-icon.png"
+    }
+  ],
+  "asar": true,
+  "win": {
+    "target": "portable",
+    "artifactName": "ReTech.IA-${version}-portable.exe",
+    "icon": "../assets/branding/retech-ia-app-icon-v2.png",
+    "signExecutable": false
+  },
+  "portable": { "artifactName": "ReTech.IA-${version}-portable.exe" }
+}

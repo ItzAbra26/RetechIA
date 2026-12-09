@@ -1,0 +1,37 @@
+[
+  {
+    "id": "single-core",
+    "severity": "warning",
+    "title": "Distribución sin redundancia",
+    "detail": "Cada switch de acceso depende de un uplink y un core.",
+    "recommendation": "Si el cliente necesita continuidad, diseñar caminos y equipamiento redundantes."
+  },
+  {
+    "id": "rf-pending",
+    "severity": "warning",
+    "title": "Validación de cobertura Wi-Fi pendiente",
+    "detail": "2 AP colocados; todavía no hay mediciones de campo importadas.",
+    "recommendation": "Calibrar plano, materiales, clientes, canales y potencias; contrastar predicciones con medidas reales."
+  },
+  {
+    "id": "quotes-pending",
+    "severity": "warning",
+    "title": "Presupuesto con partidas sin cotizar",
+    "detail": "15 partidas no tienen precio introducido.",
+    "recommendation": "Solicitar ofertas del hardware y completar precios y mano de obra; un subtotal parcial no es el coste final."
+  },
+  {
+    "id": "gateway-spof",
+    "severity": "info",
+    "title": "Gateway y WAN únicos",
+    "detail": "La propuesta no incluye dos gateways, doble operador ni conmutación de servicios.",
+    "recommendation": "Definir RTO/RPO y tolerancia a fallos con el cliente antes de exigir alta disponibilidad."
+  },
+  {
+    "id": "profile-assumptions",
+    "severity": "info",
+    "title": "Perfil técnico pendiente de contraste",
+    "detail": "Puertos, PoE y unidades de rack son hipótesis editables; no datos certificados de un modelo comprado.",
+    "recommendation": "Sustituirlas por especificaciones de fabricante antes de aprobar el proyecto."
+  }
+]

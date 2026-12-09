@@ -1,0 +1,1526 @@
+{
+  "version": 1,
+  "id": "133316a2-3eee-4e23-a6f2-53266cf3abf3",
+  "createdAt": "2026-12-09T12:24:56.210Z",
+  "source": "local",
+  "brief": {
+    "name": "Campus Norte",
+    "kind": "office",
+    "description": "Oficinas de dos plantas con una recepción luminosa, zona de trabajo abierta y una sala de reuniones por planta. Sala de servidores en la planta baja y armario técnico en la planta superior. Separar Administración, Desarrollo y Dirección con VLAN. Conectar todas las mesas por cable y disponer de Wi-Fi en ambas plantas.",
+    "floors": 2,
+    "width": 32,
+    "depth": 22,
+    "baseNetwork": "192.168.10.0/24",
+    "growthPercent": 25,
+    "wifi": true,
+    "poe": true,
+    "redundancy": false,
+    "serverCount": 2,
+    "accessPointsPerFloor": 1,
+    "internetMbps": 1000,
+    "notes": "Servidores locales para archivos y monitorización. Acceso de gestión restringido al equipo técnico.",
+    "departments": [
+      {
+        "name": "Administración",
+        "hosts": 28,
+        "floor": 0
+      },
+      {
+        "name": "Desarrollo",
+        "hosts": 18,
+        "floor": 1
+      },
+      {
+        "name": "Dirección",
+        "hosts": 12,
+        "floor": 1
+      }
+    ]
+  },
+  "design": {
+    "summary": "Distribución paramétrica de Campus Norte: 2 plantas, 32 × 22 m.",
+    "assumptions": [
+      "Diseño local paramétrico: no interpreta el texto libre ni sustituye la generación mediante IA.",
+      "Las dimensiones se interpretan como superficie útil rectangular; estructura, escaleras y accesibilidad se deben resolver en el proyecto arquitectónico."
+    ],
+    "rooms": [
+      {
+        "id": "tech-0",
+        "name": "Sala de servidores",
+        "type": "server",
+        "floor": 0,
+        "x": 0.6,
+        "z": 0.6,
+        "width": 6.68,
+        "depth": 8.58
+      },
+      {
+        "id": "meeting-0",
+        "name": "Sala de reuniones",
+        "type": "meeting",
+        "floor": 0,
+        "x": 0.6,
+        "z": 9.68,
+        "width": 6.68,
+        "depth": 5.94
+      },
+      {
+        "id": "reception-0",
+        "name": "Recepción",
+        "type": "reception",
+        "floor": 0,
+        "x": 0.6,
+        "z": 16.72,
+        "width": 6.68,
+        "depth": 4.68
+      },
+      {
+        "id": "dept-0",
+        "name": "Administración",
+        "type": "office",
+        "floor": 0,
+        "x": 8.08,
+        "z": 0.6,
+        "width": 22.82,
+        "depth": 20.3,
+        "department": "Administración"
+      },
+      {
+        "id": "tech-1",
+        "name": "Sala técnica · P2",
+        "type": "utility",
+        "floor": 1,
+        "x": 0.6,
+        "z": 0.6,
+        "width": 6.68,
+        "depth": 8.58
+      },
+      {
+        "id": "meeting-1",
+        "name": "Sala de reuniones",
+        "type": "meeting",
+        "floor": 1,
+        "x": 0.6,
+        "z": 9.68,
+        "width": 6.68,
+        "depth": 5.94
+      },
+      {
+        "id": "reception-1",
+        "name": "Zona común",
+        "type": "utility",
+        "floor": 1,
+        "x": 0.6,
+        "z": 16.72,
+        "width": 6.68,
+        "depth": 4.68
+      },
+      {
+        "id": "dept-1",
+        "name": "Desarrollo",
+        "type": "office",
+        "floor": 1,
+        "x": 8.08,
+        "z": 0.6,
+        "width": 11.16,
+        "depth": 20.3,
+        "department": "Desarrollo"
+      },
+      {
+        "id": "dept-2",
+        "name": "Dirección",
+        "type": "office",
+        "floor": 1,
+        "x": 19.740000000000002,
+        "z": 0.6,
+        "width": 11.16,
+        "depth": 20.3,
+        "department": "Dirección"
+      }
+    ]
+  },
+  "subnets": [
+    {
+      "department": "Administración",
+      "networkAddress": "192.168.10.0",
+      "cidr": 26,
+      "usableHosts": 62,
+      "firstUsableIp": "192.168.10.1",
+      "lastUsableIp": "192.168.10.62",
+      "broadcastAddress": "192.168.10.63",
+      "gateway": "192.168.10.1",
+      "vlan": 100,
+      "hosts": 35,
+      "floor": 0
+    },
+    {
+      "department": "Desarrollo",
+      "networkAddress": "192.168.10.64",
+      "cidr": 27,
+      "usableHosts": 30,
+      "firstUsableIp": "192.168.10.65",
+      "lastUsableIp": "192.168.10.94",
+      "broadcastAddress": "192.168.10.95",
+      "gateway": "192.168.10.65",
+      "vlan": 101,
+      "hosts": 23,
+      "floor": 1
+    },
+    {
+      "department": "Dirección",
+      "networkAddress": "192.168.10.96",
+      "cidr": 27,
+      "usableHosts": 30,
+      "firstUsableIp": "192.168.10.97",
+      "lastUsableIp": "192.168.10.126",
+      "broadcastAddress": "192.168.10.127",
+      "gateway": "192.168.10.97",
+      "vlan": 102,
+      "hosts": 15,
+      "floor": 1
+    },
+    {
+      "department": "Gestión",
+      "networkAddress": "192.168.10.128",
+      "cidr": 28,
+      "usableHosts": 14,
+      "firstUsableIp": "192.168.10.129",
+      "lastUsableIp": "192.168.10.142",
+      "broadcastAddress": "192.168.10.143",
+      "gateway": "192.168.10.129",
+      "vlan": 10,
+      "hosts": 13,
+      "floor": 0
+    },
+    {
+      "department": "Servidores",
+      "networkAddress": "192.168.10.144",
+      "cidr": 29,
+      "usableHosts": 6,
+      "firstUsableIp": "192.168.10.145",
+      "lastUsableIp": "192.168.10.150",
+      "broadcastAddress": "192.168.10.151",
+      "gateway": "192.168.10.145",
+      "vlan": 20,
+      "hosts": 2,
+      "floor": 0
+    }
+  ],
+  "devices": [
+    {
+      "id": "router-01",
+      "label": "Gateway / firewall",
+      "type": "router",
+      "floor": 0,
+      "x": 1.2999999999999998,
+      "z": 1.2999999999999998,
+      "roomId": "tech-0",
+      "vlan": 10,
+      "ip": "192.168.10.129"
+    },
+    {
+      "id": "core-01",
+      "label": "Core principal",
+      "type": "switch",
+      "floor": 0,
+      "x": 2.6999999999999997,
+      "z": 1.2999999999999998,
+      "roomId": "tech-0",
+      "vlan": 10,
+      "ports": 24,
+      "ip": "192.168.10.130"
+    },
+    {
+      "id": "rack-0",
+      "label": "Rack · Planta 1",
+      "type": "rack",
+      "floor": 0,
+      "x": 4.1,
+      "z": 1.2999999999999998,
+      "roomId": "tech-0"
+    },
+    {
+      "id": "sw-0-0",
+      "label": "Switch P1 · 1",
+      "type": "switch",
+      "floor": 0,
+      "x": 5.499999999999999,
+      "z": 1.2999999999999998,
+      "roomId": "tech-0",
+      "vlan": 10,
+      "ports": 24,
+      "ip": "192.168.10.131"
+    },
+    {
+      "id": "sw-0-1",
+      "label": "Switch P1 · 2",
+      "type": "switch",
+      "floor": 0,
+      "x": 1.2999999999999998,
+      "z": 2.6999999999999997,
+      "roomId": "tech-0",
+      "vlan": 10,
+      "ports": 24,
+      "ip": "192.168.10.132"
+    },
+    {
+      "id": "rack-1",
+      "label": "Rack · Planta 2",
+      "type": "rack",
+      "floor": 1,
+      "x": 1.2999999999999998,
+      "z": 1.2999999999999998,
+      "roomId": "tech-1"
+    },
+    {
+      "id": "sw-1-0",
+      "label": "Switch P2 · 1",
+      "type": "switch",
+      "floor": 1,
+      "x": 2.6999999999999997,
+      "z": 1.2999999999999998,
+      "roomId": "tech-1",
+      "vlan": 10,
+      "ports": 24,
+      "ip": "192.168.10.133"
+    },
+    {
+      "id": "sw-1-1",
+      "label": "Switch P2 · 2",
+      "type": "switch",
+      "floor": 1,
+      "x": 4.1,
+      "z": 1.2999999999999998,
+      "roomId": "tech-1",
+      "vlan": 10,
+      "ports": 24,
+      "ip": "192.168.10.134"
+    },
+    {
+      "id": "server-1",
+      "label": "Servidor de archivos",
+      "type": "server",
+      "floor": 0,
+      "x": 2.6999999999999997,
+      "z": 2.6999999999999997,
+      "roomId": "tech-0",
+      "vlan": 20,
+      "ip": "192.168.10.146"
+    },
+    {
+      "id": "server-2",
+      "label": "Monitorización / servicios",
+      "type": "server",
+      "floor": 0,
+      "x": 4.1,
+      "z": 2.6999999999999997,
+      "roomId": "tech-0",
+      "vlan": 20,
+      "ip": "192.168.10.147"
+    },
+    {
+      "id": "pc-0-1",
+      "label": "Administración · PC 01",
+      "type": "computer",
+      "floor": 0,
+      "x": 13.490000000000002,
+      "z": 7.030000000000001,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.2"
+    },
+    {
+      "id": "pc-0-2",
+      "label": "Administración · PC 02",
+      "type": "computer",
+      "floor": 0,
+      "x": 15.490000000000002,
+      "z": 7.030000000000001,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.3"
+    },
+    {
+      "id": "pc-0-3",
+      "label": "Administración · PC 03",
+      "type": "computer",
+      "floor": 0,
+      "x": 17.490000000000002,
+      "z": 7.030000000000001,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.4"
+    },
+    {
+      "id": "pc-0-4",
+      "label": "Administración · PC 04",
+      "type": "computer",
+      "floor": 0,
+      "x": 19.490000000000002,
+      "z": 7.030000000000001,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.5"
+    },
+    {
+      "id": "pc-0-5",
+      "label": "Administración · PC 05",
+      "type": "computer",
+      "floor": 0,
+      "x": 21.490000000000002,
+      "z": 7.030000000000001,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.6"
+    },
+    {
+      "id": "pc-0-6",
+      "label": "Administración · PC 06",
+      "type": "computer",
+      "floor": 0,
+      "x": 23.490000000000002,
+      "z": 7.030000000000001,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.7"
+    },
+    {
+      "id": "pc-0-7",
+      "label": "Administración · PC 07",
+      "type": "computer",
+      "floor": 0,
+      "x": 25.490000000000002,
+      "z": 7.030000000000001,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.8"
+    },
+    {
+      "id": "pc-0-8",
+      "label": "Administración · PC 08",
+      "type": "computer",
+      "floor": 0,
+      "x": 13.490000000000002,
+      "z": 9.330000000000002,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.9"
+    },
+    {
+      "id": "pc-0-9",
+      "label": "Administración · PC 09",
+      "type": "computer",
+      "floor": 0,
+      "x": 15.490000000000002,
+      "z": 9.330000000000002,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.10"
+    },
+    {
+      "id": "pc-0-10",
+      "label": "Administración · PC 10",
+      "type": "computer",
+      "floor": 0,
+      "x": 17.490000000000002,
+      "z": 9.330000000000002,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.11"
+    },
+    {
+      "id": "pc-0-11",
+      "label": "Administración · PC 11",
+      "type": "computer",
+      "floor": 0,
+      "x": 19.490000000000002,
+      "z": 9.330000000000002,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.12"
+    },
+    {
+      "id": "pc-0-12",
+      "label": "Administración · PC 12",
+      "type": "computer",
+      "floor": 0,
+      "x": 21.490000000000002,
+      "z": 9.330000000000002,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.13"
+    },
+    {
+      "id": "pc-0-13",
+      "label": "Administración · PC 13",
+      "type": "computer",
+      "floor": 0,
+      "x": 23.490000000000002,
+      "z": 9.330000000000002,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.14"
+    },
+    {
+      "id": "pc-0-14",
+      "label": "Administración · PC 14",
+      "type": "computer",
+      "floor": 0,
+      "x": 25.490000000000002,
+      "z": 9.330000000000002,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.15"
+    },
+    {
+      "id": "pc-0-15",
+      "label": "Administración · PC 15",
+      "type": "computer",
+      "floor": 0,
+      "x": 13.490000000000002,
+      "z": 11.63,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.16"
+    },
+    {
+      "id": "pc-0-16",
+      "label": "Administración · PC 16",
+      "type": "computer",
+      "floor": 0,
+      "x": 15.490000000000002,
+      "z": 11.63,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.17"
+    },
+    {
+      "id": "pc-0-17",
+      "label": "Administración · PC 17",
+      "type": "computer",
+      "floor": 0,
+      "x": 17.490000000000002,
+      "z": 11.63,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.18"
+    },
+    {
+      "id": "pc-0-18",
+      "label": "Administración · PC 18",
+      "type": "computer",
+      "floor": 0,
+      "x": 19.490000000000002,
+      "z": 11.63,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.19"
+    },
+    {
+      "id": "pc-0-19",
+      "label": "Administración · PC 19",
+      "type": "computer",
+      "floor": 0,
+      "x": 21.490000000000002,
+      "z": 11.63,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.20"
+    },
+    {
+      "id": "pc-0-20",
+      "label": "Administración · PC 20",
+      "type": "computer",
+      "floor": 0,
+      "x": 23.490000000000002,
+      "z": 11.63,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.21"
+    },
+    {
+      "id": "pc-0-21",
+      "label": "Administración · PC 21",
+      "type": "computer",
+      "floor": 0,
+      "x": 25.490000000000002,
+      "z": 11.63,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.22"
+    },
+    {
+      "id": "pc-0-22",
+      "label": "Administración · PC 22",
+      "type": "computer",
+      "floor": 0,
+      "x": 13.490000000000002,
+      "z": 13.93,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.23"
+    },
+    {
+      "id": "pc-0-23",
+      "label": "Administración · PC 23",
+      "type": "computer",
+      "floor": 0,
+      "x": 15.490000000000002,
+      "z": 13.93,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.24"
+    },
+    {
+      "id": "pc-0-24",
+      "label": "Administración · PC 24",
+      "type": "computer",
+      "floor": 0,
+      "x": 17.490000000000002,
+      "z": 13.93,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.25"
+    },
+    {
+      "id": "pc-0-25",
+      "label": "Administración · PC 25",
+      "type": "computer",
+      "floor": 0,
+      "x": 19.490000000000002,
+      "z": 13.93,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.26"
+    },
+    {
+      "id": "pc-0-26",
+      "label": "Administración · PC 26",
+      "type": "computer",
+      "floor": 0,
+      "x": 21.490000000000002,
+      "z": 13.93,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.27"
+    },
+    {
+      "id": "pc-0-27",
+      "label": "Administración · PC 27",
+      "type": "computer",
+      "floor": 0,
+      "x": 23.490000000000002,
+      "z": 13.93,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.28"
+    },
+    {
+      "id": "pc-0-28",
+      "label": "Administración · PC 28",
+      "type": "computer",
+      "floor": 0,
+      "x": 25.490000000000002,
+      "z": 13.93,
+      "roomId": "dept-0",
+      "vlan": 100,
+      "ip": "192.168.10.29"
+    },
+    {
+      "id": "pc-1-1",
+      "label": "Desarrollo · PC 01",
+      "type": "computer",
+      "floor": 1,
+      "x": 10.66,
+      "z": 5.880000000000001,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.66"
+    },
+    {
+      "id": "pc-1-2",
+      "label": "Desarrollo · PC 02",
+      "type": "computer",
+      "floor": 1,
+      "x": 12.66,
+      "z": 5.880000000000001,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.67"
+    },
+    {
+      "id": "pc-1-3",
+      "label": "Desarrollo · PC 03",
+      "type": "computer",
+      "floor": 1,
+      "x": 14.66,
+      "z": 5.880000000000001,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.68"
+    },
+    {
+      "id": "pc-1-4",
+      "label": "Desarrollo · PC 04",
+      "type": "computer",
+      "floor": 1,
+      "x": 16.66,
+      "z": 5.880000000000001,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.69"
+    },
+    {
+      "id": "pc-1-5",
+      "label": "Desarrollo · PC 05",
+      "type": "computer",
+      "floor": 1,
+      "x": 10.66,
+      "z": 8.18,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.70"
+    },
+    {
+      "id": "pc-1-6",
+      "label": "Desarrollo · PC 06",
+      "type": "computer",
+      "floor": 1,
+      "x": 12.66,
+      "z": 8.18,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.71"
+    },
+    {
+      "id": "pc-1-7",
+      "label": "Desarrollo · PC 07",
+      "type": "computer",
+      "floor": 1,
+      "x": 14.66,
+      "z": 8.18,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.72"
+    },
+    {
+      "id": "pc-1-8",
+      "label": "Desarrollo · PC 08",
+      "type": "computer",
+      "floor": 1,
+      "x": 16.66,
+      "z": 8.18,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.73"
+    },
+    {
+      "id": "pc-1-9",
+      "label": "Desarrollo · PC 09",
+      "type": "computer",
+      "floor": 1,
+      "x": 10.66,
+      "z": 10.48,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.74"
+    },
+    {
+      "id": "pc-1-10",
+      "label": "Desarrollo · PC 10",
+      "type": "computer",
+      "floor": 1,
+      "x": 12.66,
+      "z": 10.48,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.75"
+    },
+    {
+      "id": "pc-1-11",
+      "label": "Desarrollo · PC 11",
+      "type": "computer",
+      "floor": 1,
+      "x": 14.66,
+      "z": 10.48,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.76"
+    },
+    {
+      "id": "pc-1-12",
+      "label": "Desarrollo · PC 12",
+      "type": "computer",
+      "floor": 1,
+      "x": 16.66,
+      "z": 10.48,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.77"
+    },
+    {
+      "id": "pc-1-13",
+      "label": "Desarrollo · PC 13",
+      "type": "computer",
+      "floor": 1,
+      "x": 10.66,
+      "z": 12.780000000000001,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.78"
+    },
+    {
+      "id": "pc-1-14",
+      "label": "Desarrollo · PC 14",
+      "type": "computer",
+      "floor": 1,
+      "x": 12.66,
+      "z": 12.780000000000001,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.79"
+    },
+    {
+      "id": "pc-1-15",
+      "label": "Desarrollo · PC 15",
+      "type": "computer",
+      "floor": 1,
+      "x": 14.66,
+      "z": 12.780000000000001,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.80"
+    },
+    {
+      "id": "pc-1-16",
+      "label": "Desarrollo · PC 16",
+      "type": "computer",
+      "floor": 1,
+      "x": 16.66,
+      "z": 12.780000000000001,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.81"
+    },
+    {
+      "id": "pc-1-17",
+      "label": "Desarrollo · PC 17",
+      "type": "computer",
+      "floor": 1,
+      "x": 12.66,
+      "z": 15.08,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.82"
+    },
+    {
+      "id": "pc-1-18",
+      "label": "Desarrollo · PC 18",
+      "type": "computer",
+      "floor": 1,
+      "x": 14.66,
+      "z": 15.08,
+      "roomId": "dept-1",
+      "vlan": 101,
+      "ip": "192.168.10.83"
+    },
+    {
+      "id": "pc-2-1",
+      "label": "Dirección · PC 01",
+      "type": "computer",
+      "floor": 1,
+      "x": 23.32,
+      "z": 7.030000000000001,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.98"
+    },
+    {
+      "id": "pc-2-2",
+      "label": "Dirección · PC 02",
+      "type": "computer",
+      "floor": 1,
+      "x": 25.32,
+      "z": 7.030000000000001,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.99"
+    },
+    {
+      "id": "pc-2-3",
+      "label": "Dirección · PC 03",
+      "type": "computer",
+      "floor": 1,
+      "x": 27.32,
+      "z": 7.030000000000001,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.100"
+    },
+    {
+      "id": "pc-2-4",
+      "label": "Dirección · PC 04",
+      "type": "computer",
+      "floor": 1,
+      "x": 23.32,
+      "z": 9.330000000000002,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.101"
+    },
+    {
+      "id": "pc-2-5",
+      "label": "Dirección · PC 05",
+      "type": "computer",
+      "floor": 1,
+      "x": 25.32,
+      "z": 9.330000000000002,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.102"
+    },
+    {
+      "id": "pc-2-6",
+      "label": "Dirección · PC 06",
+      "type": "computer",
+      "floor": 1,
+      "x": 27.32,
+      "z": 9.330000000000002,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.103"
+    },
+    {
+      "id": "pc-2-7",
+      "label": "Dirección · PC 07",
+      "type": "computer",
+      "floor": 1,
+      "x": 23.32,
+      "z": 11.63,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.104"
+    },
+    {
+      "id": "pc-2-8",
+      "label": "Dirección · PC 08",
+      "type": "computer",
+      "floor": 1,
+      "x": 25.32,
+      "z": 11.63,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.105"
+    },
+    {
+      "id": "pc-2-9",
+      "label": "Dirección · PC 09",
+      "type": "computer",
+      "floor": 1,
+      "x": 27.32,
+      "z": 11.63,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.106"
+    },
+    {
+      "id": "pc-2-10",
+      "label": "Dirección · PC 10",
+      "type": "computer",
+      "floor": 1,
+      "x": 23.32,
+      "z": 13.93,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.107"
+    },
+    {
+      "id": "pc-2-11",
+      "label": "Dirección · PC 11",
+      "type": "computer",
+      "floor": 1,
+      "x": 25.32,
+      "z": 13.93,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.108"
+    },
+    {
+      "id": "pc-2-12",
+      "label": "Dirección · PC 12",
+      "type": "computer",
+      "floor": 1,
+      "x": 27.32,
+      "z": 13.93,
+      "roomId": "dept-2",
+      "vlan": 102,
+      "ip": "192.168.10.109"
+    },
+    {
+      "id": "ap-0",
+      "label": "Wi-Fi · Planta 1",
+      "type": "ap",
+      "floor": 0,
+      "x": 8.68,
+      "z": 1.2,
+      "roomId": "dept-0",
+      "vlan": 10,
+      "ip": "192.168.10.135"
+    },
+    {
+      "id": "ap-1",
+      "label": "Wi-Fi · Planta 2",
+      "type": "ap",
+      "floor": 1,
+      "x": 1.2,
+      "z": 10.28,
+      "roomId": "meeting-1",
+      "vlan": 10,
+      "ip": "192.168.10.136"
+    }
+  ],
+  "links": [
+    {
+      "id": "cable-1",
+      "from": "router-01",
+      "to": "core-01",
+      "medium": "cat6",
+      "layer": "backbone",
+      "length": 7
+    },
+    {
+      "id": "cable-2",
+      "from": "core-01",
+      "to": "sw-0-0",
+      "medium": "fiber",
+      "layer": "backbone",
+      "length": 9
+    },
+    {
+      "id": "cable-3",
+      "from": "core-01",
+      "to": "sw-0-1",
+      "medium": "fiber",
+      "layer": "backbone",
+      "length": 9
+    },
+    {
+      "id": "cable-4",
+      "from": "core-01",
+      "to": "sw-1-0",
+      "medium": "fiber",
+      "layer": "backbone",
+      "length": 16
+    },
+    {
+      "id": "cable-5",
+      "from": "core-01",
+      "to": "sw-1-1",
+      "medium": "fiber",
+      "layer": "backbone",
+      "length": 18
+    },
+    {
+      "id": "cable-6",
+      "from": "sw-0-0",
+      "to": "server-1",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 10
+    },
+    {
+      "id": "cable-7",
+      "from": "sw-0-0",
+      "to": "server-2",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 8
+    },
+    {
+      "id": "cable-8",
+      "from": "sw-0-0",
+      "to": "pc-0-1",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 22
+    },
+    {
+      "id": "cable-9",
+      "from": "sw-0-0",
+      "to": "pc-0-2",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 24
+    },
+    {
+      "id": "cable-10",
+      "from": "sw-0-0",
+      "to": "pc-0-3",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 26
+    },
+    {
+      "id": "cable-11",
+      "from": "sw-0-0",
+      "to": "pc-0-4",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 29
+    },
+    {
+      "id": "cable-12",
+      "from": "sw-0-0",
+      "to": "pc-0-5",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 31
+    },
+    {
+      "id": "cable-13",
+      "from": "sw-0-0",
+      "to": "pc-0-6",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 33
+    },
+    {
+      "id": "cable-14",
+      "from": "sw-0-0",
+      "to": "pc-0-7",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 35
+    },
+    {
+      "id": "cable-15",
+      "from": "sw-0-0",
+      "to": "pc-0-8",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 24
+    },
+    {
+      "id": "cable-16",
+      "from": "sw-0-0",
+      "to": "pc-0-9",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 27
+    },
+    {
+      "id": "cable-17",
+      "from": "sw-0-0",
+      "to": "pc-0-10",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 29
+    },
+    {
+      "id": "cable-18",
+      "from": "sw-0-0",
+      "to": "pc-0-11",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 31
+    },
+    {
+      "id": "cable-19",
+      "from": "sw-0-0",
+      "to": "pc-0-12",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 33
+    },
+    {
+      "id": "cable-20",
+      "from": "sw-0-0",
+      "to": "pc-0-13",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 36
+    },
+    {
+      "id": "cable-21",
+      "from": "sw-0-0",
+      "to": "pc-0-14",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 38
+    },
+    {
+      "id": "cable-22",
+      "from": "sw-0-0",
+      "to": "pc-0-15",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 27
+    },
+    {
+      "id": "cable-23",
+      "from": "sw-0-0",
+      "to": "pc-0-16",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 29
+    },
+    {
+      "id": "cable-24",
+      "from": "sw-0-0",
+      "to": "pc-0-17",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 31
+    },
+    {
+      "id": "cable-25",
+      "from": "sw-0-0",
+      "to": "pc-0-18",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 34
+    },
+    {
+      "id": "cable-26",
+      "from": "sw-0-0",
+      "to": "pc-0-19",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 36
+    },
+    {
+      "id": "cable-27",
+      "from": "sw-0-0",
+      "to": "pc-0-20",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 38
+    },
+    {
+      "id": "cable-28",
+      "from": "sw-0-0",
+      "to": "pc-0-21",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 41
+    },
+    {
+      "id": "cable-29",
+      "from": "sw-0-0",
+      "to": "pc-0-22",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 30
+    },
+    {
+      "id": "cable-30",
+      "from": "sw-0-1",
+      "to": "pc-0-23",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 35
+    },
+    {
+      "id": "cable-31",
+      "from": "sw-0-1",
+      "to": "pc-0-24",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 37
+    },
+    {
+      "id": "cable-32",
+      "from": "sw-0-1",
+      "to": "pc-0-25",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 40
+    },
+    {
+      "id": "cable-33",
+      "from": "sw-0-1",
+      "to": "pc-0-26",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 42
+    },
+    {
+      "id": "cable-34",
+      "from": "sw-0-1",
+      "to": "pc-0-27",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 44
+    },
+    {
+      "id": "cable-35",
+      "from": "sw-0-1",
+      "to": "pc-0-28",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 47
+    },
+    {
+      "id": "cable-36",
+      "from": "sw-1-0",
+      "to": "pc-1-1",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 20
+    },
+    {
+      "id": "cable-37",
+      "from": "sw-1-0",
+      "to": "pc-1-2",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 23
+    },
+    {
+      "id": "cable-38",
+      "from": "sw-1-0",
+      "to": "pc-1-3",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 25
+    },
+    {
+      "id": "cable-39",
+      "from": "sw-1-0",
+      "to": "pc-1-4",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 27
+    },
+    {
+      "id": "cable-40",
+      "from": "sw-1-0",
+      "to": "pc-1-5",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 23
+    },
+    {
+      "id": "cable-41",
+      "from": "sw-1-0",
+      "to": "pc-1-6",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 25
+    },
+    {
+      "id": "cable-42",
+      "from": "sw-1-0",
+      "to": "pc-1-7",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 27
+    },
+    {
+      "id": "cable-43",
+      "from": "sw-1-0",
+      "to": "pc-1-8",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 30
+    },
+    {
+      "id": "cable-44",
+      "from": "sw-1-0",
+      "to": "pc-1-9",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 26
+    },
+    {
+      "id": "cable-45",
+      "from": "sw-1-0",
+      "to": "pc-1-10",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 28
+    },
+    {
+      "id": "cable-46",
+      "from": "sw-1-0",
+      "to": "pc-1-11",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 30
+    },
+    {
+      "id": "cable-47",
+      "from": "sw-1-0",
+      "to": "pc-1-12",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 32
+    },
+    {
+      "id": "cable-48",
+      "from": "sw-1-0",
+      "to": "pc-1-13",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 28
+    },
+    {
+      "id": "cable-49",
+      "from": "sw-1-0",
+      "to": "pc-1-14",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 30
+    },
+    {
+      "id": "cable-50",
+      "from": "sw-1-0",
+      "to": "pc-1-15",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 33
+    },
+    {
+      "id": "cable-51",
+      "from": "sw-1-0",
+      "to": "pc-1-16",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 35
+    },
+    {
+      "id": "cable-52",
+      "from": "sw-1-0",
+      "to": "pc-1-17",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 33
+    },
+    {
+      "id": "cable-53",
+      "from": "sw-1-0",
+      "to": "pc-1-18",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 35
+    },
+    {
+      "id": "cable-54",
+      "from": "sw-1-0",
+      "to": "pc-2-1",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 36
+    },
+    {
+      "id": "cable-55",
+      "from": "sw-1-0",
+      "to": "pc-2-2",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 38
+    },
+    {
+      "id": "cable-56",
+      "from": "sw-1-0",
+      "to": "pc-2-3",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 41
+    },
+    {
+      "id": "cable-57",
+      "from": "sw-1-0",
+      "to": "pc-2-4",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 39
+    },
+    {
+      "id": "cable-58",
+      "from": "sw-1-0",
+      "to": "pc-2-5",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 41
+    },
+    {
+      "id": "cable-59",
+      "from": "sw-1-0",
+      "to": "pc-2-6",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 43
+    },
+    {
+      "id": "cable-60",
+      "from": "sw-1-1",
+      "to": "pc-2-7",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 40
+    },
+    {
+      "id": "cable-61",
+      "from": "sw-1-1",
+      "to": "pc-2-8",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 42
+    },
+    {
+      "id": "cable-62",
+      "from": "sw-1-1",
+      "to": "pc-2-9",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 44
+    },
+    {
+      "id": "cable-63",
+      "from": "sw-1-1",
+      "to": "pc-2-10",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 42
+    },
+    {
+      "id": "cable-64",
+      "from": "sw-1-1",
+      "to": "pc-2-11",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 45
+    },
+    {
+      "id": "cable-65",
+      "from": "sw-1-1",
+      "to": "pc-2-12",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 47
+    },
+    {
+      "id": "cable-66",
+      "from": "sw-0-1",
+      "to": "ap-0",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 16
+    },
+    {
+      "id": "cable-67",
+      "from": "sw-1-1",
+      "to": "ap-1",
+      "medium": "cat6",
+      "layer": "access",
+      "length": 19
+    }
+  ],
+  "warnings": [
+    "Las rutas de cableado son estimaciones Manhattan con un 15 % de margen; medir in situ y certificar cada enlace.",
+    "Distribución conceptual: verificar estructura, pasos de instalaciones, distancias, cobertura Wi-Fi, accesibilidad y normativa local.",
+    "La documentación contiene plantillas para RouterOS 7 y switches Cisco IOS; adaptar modelo, interfaces y credenciales antes de aplicarlas.",
+    "Modo local: el texto libre no se ha interpretado mediante IA."
+  ]
+}

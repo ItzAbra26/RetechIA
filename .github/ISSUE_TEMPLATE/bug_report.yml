@@ -1,0 +1,46 @@
+name: Comunicar un fallo
+description: Describe un problema reproducible en ReTech.IA.
+title: '[Fallo] '
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: 'No incluyas claves, contraseñas, copias de equipos ni datos privados. Para vulnerabilidades consulta SECURITY.md.'
+  - type: input
+    id: version
+    attributes:
+      label: Versión y sistema
+      placeholder: 'ReTech.IA 1.0.0 · Windows 11 x64'
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Pantalla o componente
+      options:
+        - Inicio o instalación
+        - Planos y editor 2D/3D
+        - Diseño de red, catálogo o presupuesto
+        - Wi-Fi y mediciones
+        - API o Codex/Claude CLI
+        - Red existente o mantenimiento
+        - Biblioteca, exportación o informe
+        - Otro
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cómo reproducirlo
+      description: Utiliza el ejemplo o datos ficticios e indica las acciones realizadas.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado y observado
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Mensaje de error o captura
+      description: Revisa que la evidencia no contenga credenciales, rutas privadas o información de clientes.

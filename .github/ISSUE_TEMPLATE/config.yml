@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Manual y primeros pasos
+    url: https://github.com/ItzAbra26/RetechIA/blob/main/desktop/MANUAL-1.0.md
+    about: Configuración, importación de planos, IA y mantenimiento.
+  - name: Comunicar una vulnerabilidad
+    url: https://github.com/ItzAbra26/RetechIA/blob/main/SECURITY.md
+    about: Utiliza el contacto privado indicado y evita datos sensibles en issues públicos.

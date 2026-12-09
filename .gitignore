@@ -3,3 +3,36 @@ target/
 .vscode/
 *.iml
 *.log
+desktop/node_modules/
+desktop/dist/
+desktop/release/
+desktop/test-results/
+desktop/playwright-report/
+desktop/.scene-preview/
+
+desktop/public/pdf-assets/
+
+desktop/test-results-*/
+desktop/tmp/
+desktop/output/
+desktop/electron/dependencies.cjs
+
+# Local captures and machine-specific inspection data; public selections live in docs/images and verification.
+desktop/artifacts/
+assets/branding/*-prompt.txt
+
+# Credentials and private user exports.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.retech
+*.exe
+*.dll
+*.7z
+desktop/workspace/
+desktop/operations/
+desktop/conversations/

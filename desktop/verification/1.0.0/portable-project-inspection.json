@@ -1,0 +1,23 @@
+{
+  "id": "438df701-b421-41a9-888b-5e7ec8d26166",
+  "assetPresent": true,
+  "transform": {
+    "x": 1,
+    "z": 2,
+    "width": 10,
+    "depth": 10,
+    "rotation": 15,
+    "calibration": {
+      "pixelA": [
+        0,
+        0
+      ],
+      "pixelB": [
+        64,
+        0
+      ],
+      "distanceM": 10
+    }
+  },
+  "assetId": "4f852cfe622067e2872424c8add5d3977db6b7d6ad84a6329f288f6d7da566fa"
+}

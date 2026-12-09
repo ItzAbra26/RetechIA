@@ -1,0 +1,54 @@
+{
+  "name": "router-single.rsc",
+  "mode": "apply",
+  "sha256": "1cee4c391da05fa51044325f3a75c255357b161d619dcde3f1ccf3da118edb97",
+  "startedAt": "2026-12-09T12:20:09.149Z",
+  "passed": false,
+  "responses": [
+    {
+      "command": "/system resource print",
+      "output": "/system resource print\r\n\r                   uptime: 30s                                       \r\n                  version: 7.25.2                                    \r\n               build-time: 2026-11-20 11:11:10                       \r\n          minimum-version: 7.1                                       \r\n              free-memory: 802.2MiB                                  \r\n             total-memory: 1024.0MiB                                 \r\n                      cpu: QEMU                                      \r\n                cpu-count: 2                                         \r\n            cpu-frequency: 2687MHz                                   \r\n                 cpu-load: 29%                                       \r\n           free-hdd-space: 69.1MiB                                   \r\n          total-hdd-space: 89.2MiB                                   \r\n  write-sect-since-reboot: 1424                                      \r\n         write-sect-total: 1424                                      \r\n        architecture-name: x86_64                                    \r\n               board-name: CHR QEMU Standard PC (i440FX + PIIX, 1996)\r\n                 platform: MikroTik                                  \r\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/system license print",
+      "output": "/system license print\r\n\r  system-id: FYDXV+j9yqO\r\n      level: free       \r\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/interface ethernet print terse without-paging",
+      "output": "/interface ethernet print terse without-paging\r\n\r0 R name=ether1 default-name=ether1 mtu=1500 mac-address=52:54:00:12:34:01 orig-mac-address=52:54:00:12:34:01 arp=enabled arp-timeout=auto arp-accept=no loop-protect=default loop-protect-status=off loop-protect-send-interval=5s loop-protect-disable-time=5m disable-running-check=no auto-negotiation=yes advertise= cable-settings=default\r\n1 R name=ether2 default-name=ether2 mtu=1500 mac-address=52:54:00:12:34:02 orig-mac-address=52:54:00:12:34:02 arp=enabled arp-timeout=auto arp-accept=no loop-protect=default loop-protect-status=off loop-protect-send-interval=5s loop-protect-disable-time=5m disable-running-check=no auto-negotiation=yes advertise= cable-settings=default\r\n2 R name=ether3 default-name=ether3 mtu=1500 mac-address=52:54:00:12:34:03 orig-mac-address=52:54:00:12:34:03 arp=enabled arp-timeout=auto arp-accept=no loop-protect=default loop-protect-status=off loop-protect-send-interval=5s loop-protect-disable-time=5m disable-running-check=no auto-negotiation=yes advertise= cable-settings=default\r\n\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "uploaded file size",
+      "output": "/file print detail where name=\"retech-qa.rsc\"\r\n\r0  name=retech-qa.rsc type=script size=5.5KiB last-modified=2026-12-09 12:20:50\r\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/import file-name=\"retech-qa.rsc\" verbose=yes",
+      "output": "/import file-name=\"retech-qa.rsc\" verbose=yes\r\n\r#line 1\r\n# ReTech.IA - plantilla RouterOS 7 para equipo NUEVO / laboratorio.\r\n#line 2\r\n# Revisar nombres ether1 (WAN), ether2 (core), ether3 (core respaldo). No importar sobre una configuracin existente.\r\n#line 3\r\n# Guardar backup y usar Safe Mode/consola. Cambiar usuario administrador y contrasea manualmente.\r\n#line 4\r\n# WAN por DHCP: adaptar si el operador requiere PPPoE, VLAN o IP fija. No incluye credenciales.\r\n#line 5\r\n# Este diseo es IPv4. IPv6 se desactiva para evitar una va sin la poltica de firewall equivalente.\r\n#line 6\r\n# Requiere configuracion de red vacia, incluso en equipos nuevos con valores de fabrica. No restablece ni borra nada.\r\n#line 7\r\n:if ([:len [/interface ethernet find where name=\"ether1\"]] = 0 || [:len [/interface ethernet find where name=\"ether2\"]] = 0) do={ :error \"ReTech: revisar interfaces ether1 y ether2 antes de importar\" }\r\n#line 8\r\n:if ([:len [/interface bridge find]] > 0 || [:len [/interface vlan find]] > 0 || [:len [/ip address find]] > 0 || [:len [/ip dhcp-client find]] > 0 || [:len [/ip dhcp-server find]] > 0 || [:len [/ip pool find]] > 0 || [:len [/ip firewall filter find]] > 0 || [:len [/ip firewall nat find]] > 0) do={ :error \"ReTech: se requiere configuracion de red vacia; preparar el equipo fuera de produccion con backup y consola\" }\r\nScript Error: ReTech: se requiere configuracion de red vacia; preparar el equipo fuera de produccion con backup y consola\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/interface bridge print detail without-paging",
+      "output": "/interface bridge print detail without-paging\r\n\r\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/interface vlan print terse without-paging",
+      "output": "/interface vlan print terse without-paging\r\n\r\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/ip address print terse without-paging",
+      "output": "/ip address print terse without-paging\r\n\r0 D address=10.0.2.15/24 network=10.0.2.0 interface=ether1 actual-interface=ether1 vrf=main\r\n\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/ip dhcp-server print terse without-paging",
+      "output": "/ip dhcp-server print terse without-paging\r\n\r\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/ip firewall filter print terse without-paging",
+      "output": "/ip firewall filter print terse without-paging\r\n\r\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    },
+    {
+      "command": "/ip service print terse without-paging",
+      "output": "/ip service print terse without-paging\r\n\r 0    name=ftp port=21 proto=tcp available-from= vrf=main max-sessions=20\r\n 1    name=ssh port=22 proto=tcp available-from= vrf=main max-sessions=20\r\n 2    name=telnet port=23 proto=tcp available-from= vrf=main max-sessions=20\r\n 3    name=www port=80 proto=tcp available-from= vrf=main max-sessions=20\r\n 4  X name=www-ssl port=443 proto=tcp available-from= certificate=none tls-version=any vrf=main max-sessions=20\r\n 5    name=reverse-proxy port=443 proto=tcp available-from= certificate=none tls-version=any vrf=main max-sessions=20\r\n 6 D  name=btest port=2000 proto=tcp\r\n 7 D  name=discover port=5678 proto=udp\r\n 8    name=winbox port=8291 proto=tcp available-from= vrf=main max-sessions=20\r\n 9    name=api port=8728 proto=tcp available-from= vrf=main max-sessions=20\r\n10    name=api-ssl port=8729 proto=tcp available-from= certificate=none tls-version=any vrf=main max-sessions=20\r\n\r\n\r\r\r\u001b[9999B[admin@CHR] > "
+    }
+  ],
+  "finishedAt": "2026-12-09T12:20:53.459Z"
+}

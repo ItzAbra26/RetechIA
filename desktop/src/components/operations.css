@@ -1,0 +1,448 @@
+.operations-page {
+  --op-border: #e1e8f3;
+  --op-muted: #71829d;
+  --op-ink: #283e60;
+}
+.operations-layout {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.connection-library,
+.connection-detail,
+.remote-workspace {
+  border: 1px solid var(--op-border);
+  border-radius: 13px;
+  background: #fff;
+  overflow: hidden;
+}
+.connection-library-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 18px;
+  color: #4f678c;
+  font-size: 12px;
+  border-bottom: 1px solid var(--op-border);
+}
+.connection-library-title > span {
+  margin-left: auto;
+  background: #f0f4fb;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.connection-card {
+  border: 0;
+  border-bottom: 1px solid #edf1f7;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 14px;
+  width: 100%;
+  text-align: left;
+  color: #53698a;
+}
+.connection-card.selected {
+  background: #f3f6ff;
+  box-shadow: inset 3px 0 #4263eb;
+}
+.connection-card > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+.connection-card b,
+.connection-card small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.connection-card b {
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: #294469;
+}
+.connection-card small {
+  font-size: 10px;
+  margin: 3px 0;
+  color: #7a8aa3;
+}
+.connection-card .connection-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c9d3e2;
+  flex-shrink: 0;
+}
+.connection-card .connection-dot.reachable {
+  background: #28a18b;
+}
+.operations-main {
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+}
+.connection-detail {
+  padding: 20px;
+}
+.connection-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.connection-detail-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #4263eb;
+}
+.connection-detail-heading h3 {
+  margin: 0 0 5px;
+  color: #294366;
+  font-size: 15px;
+}
+.connection-detail-heading small {
+  font-size: 11px;
+  color: #8594ac;
+}
+.connection-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 22px;
+  border-top: 1px solid var(--op-border);
+  padding-top: 20px;
+}
+.connection-form > label,
+.sftp-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  color: #607797;
+}
+.connection-form input:not([type="checkbox"]),
+.connection-form select,
+.sftp-toolbar input {
+  border: 1px solid #dce5f2;
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #2d4669;
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.connection-form .wide {
+  grid-column: span 2;
+}
+.connection-form .check-row {
+  flex-direction: row;
+  align-items: center;
+}
+.connection-form label small {
+  font-size: 10px;
+  color: #92a0b6;
+}
+.connection-key {
+  display: flex;
+  gap: 7px;
+}
+.connection-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.connection-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.connection-actions .button {
+  font-size: 11px;
+}
+.connection-security {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: #8393aa;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 15px 0 0;
+}
+.ssh-host-key {
+  display: flex;
+  gap: 14px;
+  padding: 17px;
+  background: #f5f8ff;
+  border: 1px solid #cfdcf8;
+  border-radius: 9px;
+  margin-top: 18px;
+  color: #41628f;
+}
+.ssh-host-key > svg {
+  flex-shrink: 0;
+}
+.ssh-host-key h3 {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.ssh-host-key p {
+  font-size: 11px;
+  line-height: 1.6;
+}
+.ssh-host-key code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+.ssh-host-key > div > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.operations-tabs {
+  display: flex;
+  gap: 5px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--op-border);
+  overflow: auto;
+}
+.operations-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: white;
+  color: #7a8ba6;
+  font-size: 11px;
+}
+.operations-tabs button.active {
+  background: #edf2ff;
+  color: #4263eb;
+}
+.remote-terminal {
+  height: 440px;
+  padding: 15px;
+  background: #fff;
+}
+.remote-terminal .xterm {
+  height: 100%;
+}
+.remote-terminal .xterm-viewport {
+  overscroll-behavior: contain;
+}
+.operations-empty {
+  padding: 36px 22px;
+  text-align: center;
+  color: #91a0b6;
+  line-height: 1.7;
+}
+.operations-empty > svg {
+  color: #8ba3c9;
+}
+.operations-empty h3 {
+  color: #5d7699;
+  font-size: 14px;
+  margin: 12px 0 8px;
+}
+.operations-empty p {
+  font-size: 11px;
+  margin: 0 auto;
+  max-width: 430px;
+}
+.operations-diagnostics,
+.operations-files,
+.operations-audit {
+  padding: 22px;
+}
+.operations-section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.operations-section-title h3,
+.operations-audit h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+  color: #3d587e;
+}
+.operations-section-title p,
+.operations-audit p,
+.manual-command p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8292aa;
+}
+.operations-section-title .button {
+  flex-shrink: 0;
+}
+.command-result > span {
+  font-size: 10px;
+  color: #91a0b7;
+}
+.command-result pre,
+.command-review pre {
+  padding: 16px;
+  border: 1px solid var(--op-border);
+  border-radius: 9px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    11px/1.7 Consolas,
+    monospace;
+  background: #f8faff;
+  color: #3d5b82;
+  max-height: 500px;
+  overflow: auto;
+}
+.manual-command {
+  margin-top: 22px;
+  border-top: 1px solid var(--op-border);
+  padding-top: 16px;
+}
+.manual-command summary {
+  font-size: 12px;
+  color: #557098;
+  cursor: pointer;
+}
+.manual-command textarea {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  border: 1px solid #dbe5f4;
+  border-radius: 8px;
+  padding: 12px;
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  color: #2e4667;
+  resize: vertical;
+}
+.command-review {
+  padding: 16px;
+  background: #f3f6ff;
+  border-radius: 9px;
+  margin-top: 15px;
+  font-size: 11px;
+  color: #49658d;
+}
+.sftp-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.sftp-toolbar label {
+  flex: 1;
+  min-width: 0;
+}
+.operations-files table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  color: #647b9b;
+  table-layout: fixed;
+  margin-top: 20px;
+}
+.operations-files th {
+  text-align: left;
+  padding: 12px 8px;
+  background: #f5f8fc;
+  font-size: 10px;
+}
+.operations-files td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #edf1f7;
+  overflow-wrap: anywhere;
+}
+.operations-files td > svg {
+  vertical-align: middle;
+}
+.operations-files th:first-child {
+  width: 40%;
+}
+.operations-audit > div {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf1f7;
+  color: #4263eb;
+}
+.operations-audit b,
+.operations-audit small {
+  display: block;
+}
+.operations-audit b {
+  font-size: 11px;
+  color: #4e688e;
+}
+.operations-audit small {
+  font-size: 10px;
+  color: #8a9ab2;
+  margin-top: 5px;
+}
+.connection-remove {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  color: #8d9cb2;
+}
+.connection-remove .text-button {
+  font-size: 10px;
+}
+@media (max-width: 1150px) {
+  .operations-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .connection-detail {
+    padding: 16px;
+  }
+  .operations-section-title {
+    flex-wrap: wrap;
+  }
+  .connection-actions .button {
+    font-size: 10px;
+    padding: 9px;
+  }
+  .sftp-toolbar {
+    flex-wrap: wrap;
+  }
+  .sftp-toolbar label {
+    flex-basis: 100%;
+  }
+  .remote-terminal {
+    height: 370px;
+  }
+}
+@media (max-width: 850px) {
+  .operations-layout {
+    grid-template-columns: 1fr;
+  }
+  .connection-library {
+    max-height: 250px;
+    overflow: auto;
+  }
+  .connection-form {
+    grid-template-columns: 1fr;
+  }
+  .connection-form .wide {
+    grid-column: auto;
+  }
+  .connection-security {
+    display: block;
+  }
+  .operations-files {
+    padding: 14px;
+  }
+}

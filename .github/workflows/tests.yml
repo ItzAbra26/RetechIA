@@ -2,8 +2,10 @@ name: Java tests
 on:
   push:
     branches: [main]
+    paths: ['src/**', 'pom.xml']
   pull_request:
     branches: [main]
+    paths: ['src/**', 'pom.xml']
   workflow_dispatch:
 permissions:
   contents: read

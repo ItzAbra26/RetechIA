@@ -1,0 +1,40 @@
+{
+  "errors": [],
+  "hardware": {
+    "assignments": [
+      {
+        "deviceId": "core-01",
+        "modelId": "mikrotik-crs328"
+      }
+    ],
+    "optics": [],
+    "customModels": []
+  },
+  "radioProposal": "RSSI objetivo: 73.0 % → 96.0 % de 100 muestras\n\nBúsqueda de hasta 64 posiciones y 100 muestras; mejora local de RSSI y reparto de canales. No aplica cambios al hardware. Revisa canales, ancho, potencia y límites de tu región.\n\nap-0: X 12.64, Z 10.75 m · canal 36\nAplicar propuesta al diseño",
+  "radios": [
+    {
+      "apId": "ap-0",
+      "band": "5",
+      "channel": 36,
+      "widthMHz": 20,
+      "powerDbm": 20,
+      "gainDbi": 0,
+      "heightM": 2.7,
+      "azimuthDeg": 0,
+      "beamwidthDeg": 360,
+      "activeClients": 10,
+      "mbpsPerClient": 5,
+      "noiseFloorDbm": -95,
+      "enabled": true
+    }
+  ],
+  "observation": {
+    "id": "2d2b47bc-57e6-4973-b898-2c9c160b2316",
+    "scanId": "e38e1998-4668-4712-92ae-86dde28741e3",
+    "ip": "127.0.0.1",
+    "ports": [],
+    "observedAt": "2026-12-09T17:19:41.837Z",
+    "source": "Dirección conocida introducida por el usuario; sin comprobar todavía"
+  },
+  "noNetworkActions": true
+}

@@ -1,0 +1,12 @@
+{
+  "isPackaged": true,
+  "version": "1.0.0",
+  "modelInCSV": true,
+  "observedIPInCSV": true,
+  "catalogueExport": true,
+  "observedNetworkExport": true,
+  "portableProjectExport": true,
+  "mikrotikTechnicalPort": true,
+  "errors": [],
+  "noNetworkActions": true
+}

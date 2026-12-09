@@ -1,0 +1,51 @@
+{
+  "name": "retech-ia-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Planificador de edificios y redes 3D con IA",
+  "author": "Abraham Amar Bentolila",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "desktop": "node scripts/dev.mjs",
+    "build": "node scripts/build-electron.mjs && tsc --noEmit && vite build",
+    "start": "electron .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:desktop": "node tests/electron-smoke.mjs",
+    "package": "npm run build && electron-builder --win portable --config electron-builder.json"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "dxf-parser": "^1.1.2",
+    "lucide-react": "^0.468.0",
+    "net-snmp": "^3.29.3",
+    "pdfjs-dist": "^6.5.438",
+    "polygon-clipping": "^0.15.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "ssh2": "^1.17.0",
+    "three": "^0.181.0",
+    "web-ifc": "^0.0.81",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "vitest": "^4.0.0"
+  }
+}

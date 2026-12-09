@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "file": "ReTech.IA-1.0.0-portable.exe",
+  "bytes": 114578306,
+  "sha256": "96CB8967BF6E8668601A30C372A12130F391534656CD18AF0167096B376FAEA7",
+  "platform": "Windows x64",
+  "signed": false,
+  "build": "npm run package",
+  "productionAuditFindings": 0,
+  "source": "Desktop 1.0.0; local build verified before GitHub publication",
+  "checks": {
+    "compiled": true,
+    "packagedAppOpened": true,
+    "portableOpened": true,
+    "projectAssetsRoundTrip": true,
+    "exportModelAndObservedNetwork": true,
+    "rdpControlInitializedWithoutConnection": true,
+    "newTestSuitesAdded": false,
+    "testSuitesExecuted": false,
+    "userNetworkScanned": false,
+    "userEquipmentConnected": false
+  }
+}

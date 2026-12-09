@@ -1,0 +1,54 @@
+name: Windows desktop build
+
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop-build.yml']
+  pull_request:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop-build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: desktop
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --fund=false
+      - name: Compile and package Windows portable
+        run: npm run package
+      - name: Calculate SHA-256
+        run: |
+          $portable = Get-ChildItem -LiteralPath release -Filter '*-portable.exe' | Select-Object -First 1
+          if (-not $portable) { throw 'No portable executable was generated.' }
+          $checksum = (Get-FileHash -LiteralPath $portable.FullName -Algorithm SHA256).Hash
+          "$checksum  $($portable.Name)" | Set-Content -LiteralPath "$($portable.FullName).sha256" -Encoding ascii
+      - name: Keep the portable and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ReTechIA-Windows-${{ github.sha }}
+          path: |
+            desktop/release/*-portable.exe
+            desktop/release/*-portable.exe.sha256
+          if-no-files-found: error
+          retention-days: 14

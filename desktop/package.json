@@ -22,7 +22,7 @@
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
     "dxf-parser": "^1.1.2",
-    "lucide-react": "^0.468.0",
+    "lucide-react": "^1.88.0",
     "net-snmp": "^3.29.3",
     "pdfjs-dist": "^6.5.438",
     "polygon-clipping": "^0.15.7",

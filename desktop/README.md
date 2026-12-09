@@ -6,7 +6,7 @@ La guía de esta entrega es [MANUAL-1.0.md](MANUAL-1.0.md). [ALCANCE-1.0.md](ALC
 
 ## Abrir o compilar
 
-Portable: `release/ReTech.IA-1.0.0-portable.exe`. No requiere Node, Java ni Maven para ejecutarse. Codex/Claude CLI deben instalarse e iniciar sesión por separado si se elige ese proveedor. El escritorio integrado requiere el control RDP de Windows y Windows PowerShell; el cliente RDP externo sigue disponible.
+[Descarga el portable Windows 1.0.0](https://github.com/ItzAbra26/RetechIA/releases/download/v1.0.0/ReTech.IA-1.0.0-portable.exe). Si compilas desde el código, se genera en `release/ReTech.IA-1.0.0-portable.exe`. No requiere Node, Java ni Maven para ejecutarse. Codex/Claude CLI deben instalarse e iniciar sesión por separado si se elige ese proveedor. El escritorio integrado requiere el control RDP de Windows y Windows PowerShell; el cliente RDP externo sigue disponible.
 
 Desde esta carpeta:
 
@@ -33,4 +33,4 @@ Para compilar: `npm run build`. Para ejecutar lo compilado: `npm start`. Para ge
 
 [Manual](MANUAL-1.0.md) · [Planos](PLANOS.md) · [Modelo RF](RF_MODEL.md) · [CLI y mantenimiento](CLI_Y_MANTENIMIENTO.md) · [Alcance](ALCANCE-1.0.md) · [Comprobaciones](VERIFICACION-1.0.0.md) · [Licencias](THIRD_PARTY_NOTICES.md).
 
-La 0.4.0 se conserva como entrega anterior, con su [verificación histórica](VERIFICACION-0.4.0.md). Sus resultados de pruebas no se atribuyen a la 1.0.
+La entrega local 0.4.0 conserva su [verificación histórica](VERIFICACION-0.4.0.md). Sus resultados de pruebas no se atribuyen a la 1.0.
